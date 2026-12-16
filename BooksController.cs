@@ -1,18 +1,11 @@
 ﻿using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using static TCSA.OOP.LibraryManagementSystem.MockDatabase;
 
 namespace TCSA.OOP.LibraryManagementSystem;
 
-internal static class BooksController
+internal class BooksController
 {
-    private static List<string> books = new List<string>()
-    {
-        "The Great Gatsby", "To Kill a Mockingbird", "1984", "Pride and Prejudice", "The Catcher in the Rye", "The Hobbit", "Moby-Dick", "War and Peace", "The Odyssey", "The Lord of the Rings", "Jane Eyre", "Animal Farm", "Brave New World", "The Chronicles of Narnia", "The Diary of a Young Girl", "The Alchemist", "Wuthering Heights", "Fahrenheit 451", "Catch-22", "The Hitchhiker's Guide to the Galaxy"
-    };
-
-    internal static void ViewBooks()
+    internal void ViewBooks()
     {
         AnsiConsole.MarkupLine("[yellow]List of Books:[/]");
 
@@ -25,7 +18,7 @@ internal static class BooksController
         Console.ReadKey();
     }
 
-    internal static void AddBook()
+    internal void AddBook()
     {
         var newBook = AnsiConsole.Ask<string>("Enter the [green]title[/] of the book to add: ");
 
@@ -43,7 +36,7 @@ internal static class BooksController
         Console.ReadKey();
     }
 
-    internal static void DeleteBook()
+    internal void DeleteBook()
     {
         if (books.Count == 0)
         {
