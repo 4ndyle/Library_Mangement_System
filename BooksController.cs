@@ -1,5 +1,7 @@
 ﻿using Spectre.Console;
+using TCSA.OOP.LibraryManagementSystem.Models;
 using static TCSA.OOP.LibraryManagementSystem.MockDatabase;
+
 
 namespace TCSA.OOP.LibraryManagementSystem;
 
@@ -7,12 +9,30 @@ internal class BooksController
 {
     internal void ViewBooks()
     {
-        AnsiConsole.MarkupLine("[yellow]List of Books:[/]");
+        var table = new Table();
 
-        foreach (var book in books)
+        table.AddColumn("[yellow]ID[/]");
+        table.AddColumn("[yellow]Title[/]");
+        table.AddColumn("[yellow]Author[/]");
+        table.AddColumn("[yellow]Category[/]");
+        table.AddColumn("[yellow]Location[/]");
+        table.AddColumn("[yellow]Pages[/]");
+
+        // filter items in library to only book types
+        var libraryItems = MockDatabase.libraryItems.OfType<Book>().ToList();
+
+        foreach (var book in libraryItems)
         {
-            AnsiConsole.MarkupLine($"- [cyan]{book.Name}[/] - [white]{book.Pages} pages[/]");
+            table.AddRow(
+                book.Id.ToString(),
+                book.Name,
+                book.Author,
+                book.Category,
+                book.Location,
+                book.Pages.ToString());
         }
+        
+        AnsiConsole.Write(table);   
 
         AnsiConsole.MarkupLine("Press Any Key to Continue...");
         Console.ReadKey();
@@ -20,16 +40,19 @@ internal class BooksController
 
     internal void AddBook()
     {
-        var newBook = AnsiConsole.Ask<string>("Enter the [green]title[/] of the book to add: ");
-        var newBookPages = AnsiConsole.Ask<int>("Enter the [green]number of pages[/] in the book: ");
+        var title = AnsiConsole.Ask<string>("Enter the [green]title[/] of the book to add: ");
+        var author = AnsiConsole.Ask<string>("Enter the [green]author[/] of the book to add: ");
+        var category = AnsiConsole.Ask<string>("Enter the [green]category[/] of the book to add: ");
+        var location = AnsiConsole.Ask<string>("Enter the [green]location[/] of the book to add: ");
+        var pages = AnsiConsole.Ask<int>("Enter the [green]number of pages[/] in the book: ");
 
-        if (MockDatabase.books.Exists(b => b.Name.ToLower() == newBook.ToLower() && b.Pages == newBookPages))
+        if (libraryItems.Exists(b => b.Name.ToLower() == title.ToLower()))
         {
-            AnsiConsole.MarkupLine($"[red]The book '{newBook}' already exists in the library[/]");
+            AnsiConsole.MarkupLine($"[red]The book '{title}' already exists in the library[/]");
         }
         else
         {
-            books.Add(new Book(newBook, newBookPages));
+            libraryItems.Add(new Book(libraryItems.Count + 1, title, author, category, location, pages));
             AnsiConsole.MarkupLine("[green]Book has been successfully added[/]");
         }
 
@@ -39,6 +62,8 @@ internal class BooksController
 
     internal void DeleteBook()
     {
+        var books = libraryItems.OfType<Book>().ToList();
+
         if (books.Count == 0)
         {
             AnsiConsole.MarkupLine("[red]No books available to delete[/]");
@@ -50,14 +75,13 @@ internal class BooksController
             .UseConverter(b => $"{b.Name}")
             .AddChoices(books));
 
-
-        if (books.Remove(bookToDelete))
+        if (libraryItems.Remove(bookToDelete))
         {
-            AnsiConsole.MarkupLine($"The book [red]'{bookToDelete}'[/] has been deleted.");
+            AnsiConsole.MarkupLine($"The book [red]'{bookToDelete.Name}'[/] has been deleted.");
         }
         else
         {
-            AnsiConsole.MarkupLine($"[red]The book '{bookToDelete}' does not exist in the library[/]");
+            AnsiConsole.MarkupLine($"[red]The book '{bookToDelete.Name}' does not exist in the library[/]");
         }
 
         AnsiConsole.MarkupLine("Press Any Key to Continue...");
