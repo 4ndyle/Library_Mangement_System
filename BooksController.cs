@@ -11,7 +11,7 @@ internal class BooksController
 
         foreach (var book in books)
         {
-            AnsiConsole.MarkupLine($"- [cyan]{book}[/]");
+            AnsiConsole.MarkupLine($"- [cyan]{book.Name}[/] - [white]{book.Pages} pages[/]");
         }
 
         AnsiConsole.MarkupLine("Press Any Key to Continue...");
@@ -21,14 +21,15 @@ internal class BooksController
     internal void AddBook()
     {
         var newBook = AnsiConsole.Ask<string>("Enter the [green]title[/] of the book to add: ");
+        var newBookPages = AnsiConsole.Ask<int>("Enter the [green]number of pages[/] in the book: ");
 
-        if (books.Contains(newBook))
+        if (MockDatabase.books.Exists(b => b.Name.ToLower() == newBook.ToLower() && b.Pages == newBookPages))
         {
             AnsiConsole.MarkupLine($"[red]The book '{newBook}' already exists in the library[/]");
         }
         else
         {
-            books.Add(newBook);
+            books.Add(new Book(newBook, newBookPages));
             AnsiConsole.MarkupLine("[green]Book has been successfully added[/]");
         }
 
@@ -44,8 +45,9 @@ internal class BooksController
             return;
         }
 
-        var bookToDelete = AnsiConsole.Prompt<string>(new SelectionPrompt<string>()
+        var bookToDelete = AnsiConsole.Prompt<Book>(new SelectionPrompt<Book>()
             .Title("Select the title of [red]book[/] to delete: ")
+            .UseConverter(b => $"{b.Name}")
             .AddChoices(books));
 
 
