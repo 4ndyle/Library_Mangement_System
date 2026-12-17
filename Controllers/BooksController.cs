@@ -3,11 +3,11 @@ using TCSA.OOP.LibraryManagementSystem.Models;
 using static TCSA.OOP.LibraryManagementSystem.MockDatabase;
 
 
-namespace TCSA.OOP.LibraryManagementSystem;
+namespace TCSA.OOP.LibraryManagementSystem.Controllers;
 
-internal class BooksController
+internal class BooksController : IBaseController
 {
-    internal void ViewBooks()
+    public void ViewItems()
     {
         var table = new Table();
 
@@ -38,7 +38,7 @@ internal class BooksController
         Console.ReadKey();
     }
 
-    internal void AddBook()
+    public void AddItem()
     {
         var title = AnsiConsole.Ask<string>("Enter the [green]title[/] of the book to add: ");
         var author = AnsiConsole.Ask<string>("Enter the [green]author[/] of the book to add: ");
@@ -60,7 +60,7 @@ internal class BooksController
         Console.ReadKey();
     }
 
-    internal void DeleteBook()
+    public void DeleteItem()
     {
         var books = libraryItems.OfType<Book>().ToList();
 

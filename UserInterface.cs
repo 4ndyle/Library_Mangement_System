@@ -21,13 +21,13 @@ internal class UserInterface
             switch (choice)
             {
                 case MenuOption.ViewBooks:
-                    BooksController.ViewBooks();
+                    BooksController.ViewItems();
                     break;
                 case MenuOption.AddBook:
-                    BooksController.AddBook();
+                    BooksController.AddItem();
                     break;
                 case MenuOption.DeleteBook:
-                    BooksController.DeleteBook();
+                    BooksController.DeleteItem();
                     break;
             }
         }
