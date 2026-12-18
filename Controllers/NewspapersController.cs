@@ -4,7 +4,7 @@ using static TCSA.OOP.LibraryManagementSystem.MockDatabase;
 
 namespace TCSA.OOP.LibraryManagementSystem.Controllers;
 
-internal class NewpaperController
+internal class NewspapersController: BaseController, IBaseController
 {
     public void ViewItems()
     {
@@ -16,7 +16,7 @@ internal class NewpaperController
         table.AddColumn("[yellow]Publication Date[/]");
         table.AddColumn("[yellow]Location[/]");
 
-        // filter items in library to only book types
+        // filter items in library to only newspaper types
         var libraryItems = MockDatabase.libraryItems.OfType<Newspaper>().ToList();
 
         foreach (var newspaper in libraryItems)
@@ -32,7 +32,7 @@ internal class NewpaperController
 
         AnsiConsole.Write(table);
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 
@@ -45,15 +45,15 @@ internal class NewpaperController
 
         if (libraryItems.Exists(b => b.Name.ToLower() == title.ToLower()))
         {
-            AnsiConsole.MarkupLine($"[red]The newspaper '{title}' already exists in the library[/]");
+            DisplayMessage($"[red]The newspaper '{title}' already exists in the library[/]", "red");
         }
         else
         {
             libraryItems.Add(new Newspaper(libraryItems.Count + 1, title, publisher, publicationDate, location));
-            AnsiConsole.MarkupLine("[green]Newspaper has been successfully added[/]");
+            DisplayMessage("[green]Newspaper has been successfully added[/]", "green");
         }
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 
@@ -63,7 +63,7 @@ internal class NewpaperController
 
         if (newspaper.Count == 0)
         {
-            AnsiConsole.MarkupLine("[red]No books available to delete[/]");
+            DisplayMessage("[red]No newspapers available to delete[/]", "red");
             return;
         }
 
@@ -74,14 +74,14 @@ internal class NewpaperController
 
         if (libraryItems.Remove(newspaperToDelete))
         {
-            AnsiConsole.MarkupLine($"The newspaper [red]'{newspaperToDelete.Name}'[/] has been deleted.");
+            DisplayMessage($"The newspaper [red]'{newspaperToDelete.Name}'[/] has been deleted.", "green");
         }
         else
         {
-            AnsiConsole.MarkupLine($"[red]The newspaper '{newspaperToDelete.Name}' does not exist in the library[/]");
+            DisplayMessage($"[red]The newspaper '{newspaperToDelete.Name}' does not exist in the library[/]", "red");
         }
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 }

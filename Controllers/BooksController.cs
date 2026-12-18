@@ -5,7 +5,7 @@ using static TCSA.OOP.LibraryManagementSystem.MockDatabase;
 
 namespace TCSA.OOP.LibraryManagementSystem.Controllers;
 
-internal class BooksController : IBaseController
+internal class BooksController : BaseController, IBaseController 
 {
     public void ViewItems()
     {
@@ -48,15 +48,15 @@ internal class BooksController : IBaseController
 
         if (libraryItems.Exists(b => b.Name.ToLower() == title.ToLower()))
         {
-            AnsiConsole.MarkupLine($"[red]The book '{title}' already exists in the library[/]");
+            DisplayMessage("Book already exists!", "red");
         }
         else
         {
             libraryItems.Add(new Book(libraryItems.Count + 1, title, author, category, location, pages));
-            AnsiConsole.MarkupLine("[green]Book has been successfully added[/]");
+            DisplayMessage("Book has been successfully added!", "green");
         }
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 
@@ -66,7 +66,7 @@ internal class BooksController : IBaseController
 
         if (books.Count == 0)
         {
-            AnsiConsole.MarkupLine("[red]No books available to delete[/]");
+            DisplayMessage("No books available to delete", "red ");
             return;
         }
 
@@ -75,13 +75,22 @@ internal class BooksController : IBaseController
             .UseConverter(b => $"{b.Name}")
             .AddChoices(books));
 
-        if (libraryItems.Remove(bookToDelete))
+        var confirmDeletion = ConfirmationDeletion(bookToDelete.Name);
+
+        if (confirmDeletion)
         {
-            AnsiConsole.MarkupLine($"The book [red]'{bookToDelete.Name}'[/] has been deleted.");
+            if (libraryItems.Remove(bookToDelete))
+            {
+                DisplayMessage($"The book [red]'{bookToDelete.Name}'[/] has been deleted.", "green");
+            }
+            else
+            {
+                DisplayMessage($"[red]The book '{bookToDelete.Name}' does not exist in the library[/]", "red");
+            }
         }
         else
         {
-            AnsiConsole.MarkupLine($"[red]The book '{bookToDelete.Name}' does not exist in the library[/]");
+            DisplayMessage($"[yellow]Deletion of the book '{bookToDelete.Name}' has been canceled[/]", "yellow");
         }
 
         AnsiConsole.MarkupLine("Press Any Key to Continue...");

@@ -4,7 +4,7 @@ using static TCSA.OOP.LibraryManagementSystem.MockDatabase;
 
 namespace TCSA.OOP.LibraryManagementSystem.Controllers;
 
-internal class MagazineController : IBaseController
+internal class MagazinesController : BaseController, IBaseController
 {
     public void ViewItems()
     {
@@ -17,7 +17,7 @@ internal class MagazineController : IBaseController
         table.AddColumn("[yellow]Location[/]");
         table.AddColumn("[yellow]Issue Number[/]");
 
-        // filter items in library to only book types
+        // filter items in library to only magazine  types
         var libraryItems = MockDatabase.libraryItems.OfType<Magazine>().ToList();
 
         foreach (var magazine in libraryItems)
@@ -33,7 +33,7 @@ internal class MagazineController : IBaseController
 
         AnsiConsole.Write(table);
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 
@@ -47,15 +47,15 @@ internal class MagazineController : IBaseController
 
         if (libraryItems.Exists(b => b.Name.ToLower() == title.ToLower()))
         {
-            AnsiConsole.MarkupLine($"[red]The magazine '{title}' already exists in the library[/]");
+            DisplayMessage($"[red]The magazine '{title}' already exists in the library[/]", "red");
         }
         else
         {
             libraryItems.Add(new Magazine(libraryItems.Count + 1, title, publisher, publicationDate, location, issueNumber));
-            AnsiConsole.MarkupLine("[green]Magazine has been successfully added[/]");
+            DisplayMessage("[green]Magazine has been successfully added[/]", "green");
         }
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 
@@ -65,7 +65,7 @@ internal class MagazineController : IBaseController
 
         if (magazines.Count == 0)
         {
-            AnsiConsole.MarkupLine("[red]No books available to delete[/]");
+            DisplayMessage("[red]No magazines available to delete[/]", "red");
             return;
         }
 
@@ -76,14 +76,14 @@ internal class MagazineController : IBaseController
 
         if (libraryItems.Remove(magazineToDelete))
         {
-            AnsiConsole.MarkupLine($"The magazine [red]'{magazineToDelete.Name}'[/] has been deleted.");
+            DisplayMessage($"The magazine [red]'{magazineToDelete.Name}'[/] has been deleted.", "green");
         }
         else
         {
-            AnsiConsole.MarkupLine($"[red]The magazine '{magazineToDelete.Name}' does not exist in the library[/]");
+            DisplayMessage($"[red]The magazine '{magazineToDelete.Name}' does not exist in the library[/]", "red");
         }
 
-        AnsiConsole.MarkupLine("Press Any Key to Continue...");
+        DisplayMessage("Press Any Key to Continue...", "white");
         Console.ReadKey();
     }
 }
